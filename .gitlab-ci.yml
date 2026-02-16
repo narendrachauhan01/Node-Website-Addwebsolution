@@ -31,13 +31,13 @@ deploy_to_ec2:
         echo "NPM Version:"
         npm -v || echo "npm not found"
 
-        echo "---------- Checking Directory ---------------"
-        cd "$PATH_DIR"
-        echo "----------------- Git Pull ------------------"
-        git pull origin "$PRD_BRANCH"
-        echo "------------------------npm install-----------------------------"
-        npm install
-        echo "-------------------------Restart PM2----------------------------"
-        pm2 restart all || pm2 start ecosystem.config.js
-        echo "---------------------Deployment Completed-----------------------"
+       echo "---------- Checking Directory ---------------"
+       cd "$PATH_DIR"
+       echo "----------------- Git Pull ------------------"
+       git pull origin "$PRD_BRANCH"	
+       echo "------------------------npm install-----------------------------"
+       npm install
+       echo "-------------------------Restart PM2----------------------------"
+       pm2 restart all
+       echo "---------------------Deployment Completed-----------------------"
       EOF
