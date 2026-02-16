@@ -23,16 +23,11 @@ deploy_to_ec2:
    - |
      ssh "$SSH_USER@$SSH_HOST" << EOF
        set -e
-        set +x
+       set +x
 
-        echo "User: $(whoami)"
-        echo "HOME: $HOME"
-
-        echo "Load NVM"
-        export NVM_DIR="$HOME/.nvm"
-
-        if [ -s "$NVM_DIR/nvm.sh" ]; then
-          . "$NVM_DIR/nvm.sh"
+        echo "----------------- Load NVM ------------------"
+          export NVM_DIR="$HOME/.nvm"
+          [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 
         echo "-------------------------Use Node 24---------------------------"
         nvm use 24
