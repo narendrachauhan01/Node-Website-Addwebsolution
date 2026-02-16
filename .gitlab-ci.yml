@@ -8,7 +8,7 @@ deploy_to_ec2:
 
 
  only:
-   - main   # deploy automatically only when main branch is pushed
+   - prd   # deploy automatically only when main branch is pushed
 
 
  before_script:
