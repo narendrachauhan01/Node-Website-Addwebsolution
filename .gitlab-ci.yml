@@ -21,7 +21,7 @@ deploy_to_ec2:
         set -e
 
         echo "---------- Checking Directory ---------------"
-        cd "/home/ubuntu/poc-node-application-addweb"
+        cd "$PATH_DIR"
 
         echo "---------------- Load NVM ----------------"
         export NVM_DIR="$HOME/.nvm"
