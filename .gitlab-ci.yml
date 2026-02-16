@@ -23,9 +23,7 @@ deploy_to_ec2:
    - |
      ssh "$SSH_USER@$SSH_HOST" << EOF
        set -e
-       set +x
-
-
+    
         echo "----------------------Change directory--------------------------"
         cd "$APP_DIR"
 
