@@ -19,7 +19,7 @@ deploy_to_ec2:
     - |
       ssh "$SSH_USER@$SSH_HOST" << 'EOF'
         set -e
-
+        set -x
         echo "---------------- Load NVM ----------------"
 
         export NVM_DIR="$HOME/.nvm"
@@ -30,9 +30,8 @@ deploy_to_ec2:
         node -v || echo "Node not found"
         echo "NPM Version:"
         npm -v || echo "npm not found"
-
        echo "---------- Checking Directory ---------------"
-       cd "$PATH_DIR" | ls
+       cd "$PATH_DIR"
        echo "----------------- Git Pull ------------------"
        git pull origin "$PRD_BRANCH"	
        echo "------------------------npm install-----------------------------"
