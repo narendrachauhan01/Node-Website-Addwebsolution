@@ -1,35 +1,47 @@
 stages:
- - production
-
+  - production
 
 deploy_to_ec2:
- stage: production
- image: alpine:latest
+  stage: production
+  image: alpine:latest
 
+  only:
+    - prd
 
- only:
-   - prd
+  before_script:
+    - apk add --no-cache openssh
+    - mkdir -p ~/.ssh
+    - cp "$SSH_PRIVATE_KEY" ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
 
+  script:
+    - |
+      ssh "$SSH_USER@$SSH_HOST" << 'EOF'
+        set -e
 
- before_script:
-   - apk add --no-cache openssh
-   - mkdir -p ~/.ssh
-   - cp "$SSH_PRIVATE_KEY" ~/.ssh/id_rsa
-   - chmod 600 ~/.ssh/id_rsa
-   - ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+        echo "---------------- Load NVM ----------------"
 
+        export NVM_DIR="$HOME/.nvm"
+        [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+        [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
- script:
-   - |
-     ssh "$SSH_USER@$SSH_HOST" << EOF
-       set -e
-       echo "---------- Checking Directory ---------------"
-       cd "$PATH_DIR"
-       echo "----------------- Git Pull ------------------"
-       git pull origin "$PRD_BRANCH"	
-       echo "------------------------npm install-----------------------------"
-       npm install
-       echo "-------------------------Restart PM2----------------------------"
-       pm2 restart all
-       echo "---------------------Deployment Completed-----------------------"
+        echo "Node Version:"
+        node -v || echo "Node not found"
+        echo "NPM Version:"
+        npm -v || echo "npm not found"
+
+        echo "---------- Checking Directory ---------------"
+        cd "$PATH_DIR"
+
+        echo "----------------- Git Pull ------------------"
+        git pull origin "$PRD_BRANCH"
+
+        echo "------------------------npm install-----------------------------"
+        npm install
+
+        echo "-------------------------Restart PM2----------------------------"
+        pm2 restart all || pm2 start ecosystem.config.js
+
+        echo "---------------------Deployment Completed-----------------------"
       EOF
