@@ -19,25 +19,29 @@ deploy_to_ec2:
     - |
       ssh "$SSH_USER@$SSH_HOST" << 'EOF'
         set -e
-        
-       echo "---------- Checking Directory ---------------"
-       cd "/home/ubuntu/poc-node-application-addweb"
+
+        echo "---------- Checking Directory ---------------"
+        cd "/home/ubuntu/poc-node-application-addweb"
 
         echo "---------------- Load NVM ----------------"
-
         export NVM_DIR="$HOME/.nvm"
-        [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-        [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+        [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+        [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
 
-        echo "Node Version:"
+        echo "--------Node Version:-----------"
         node -v || echo "Node not found"
-        echo "NPM Version:"
+
+        echo "----------NPM Version:--------------"
         npm -v || echo "npm not found"
-       echo "----------------- Git Pull ------------------"
-       git pull origin "$PRD_BRANCH"	
-       echo "------------------------npm install-----------------------------"
-       npm install
-       echo "-------------------------Restart PM2----------------------------"
-       pm2 restart all
-       echo "---------------------Deployment Completed-----------------------"
+
+        echo "----------------- Git Pull ------------------"
+        git pull origin "$PRD_BRANCH"
+
+        echo "----------------- npm install ----------------"
+        npm install
+
+        echo "----------------- Restart PM2 ----------------"
+        pm2 restart all
+
+        echo "---------------- Deployment Completed ----------------"
       EOF
