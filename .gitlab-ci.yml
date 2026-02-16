@@ -33,6 +33,7 @@ deploy_to_ec2:
 
        echo "---------- Checking Directory ---------------"
        cd "$PATH_DIR"
+       ls
        echo "----------------- Git Pull ------------------"
        git pull origin "$PRD_BRANCH"	
        echo "------------------------npm install-----------------------------"
