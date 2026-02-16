@@ -23,18 +23,13 @@ deploy_to_ec2:
    - |
      ssh "$SSH_USER@$SSH_HOST" << EOF
        set -e
-    
-        echo "----------------------Change directory--------------------------"
-        cd "$APP_DIR"
-
-        echo "------------------------Pull latest code------------------------"
-        git pull origin "$PRD_BRANCH"
-
-        echo "------------------------npm install-----------------------------"
-        npm install
-
-        echo "-------------------------Restart PM2----------------------------"
-        pm2 restart all
-
-        echo "---------------------Deployment Completed-----------------------"
+       echo "---------- Checking Directory ---------------"
+       cd "$PATH_DIR"
+       echo "----------------- Git Pull ------------------"
+       git pull origin "$PRD_BRANCH"	
+       echo "------------------------npm install-----------------------------"
+       npm install
+       echo "-------------------------Restart PM2----------------------------"
+       pm2 restart all
+       echo "---------------------Deployment Completed-----------------------"
       EOF
