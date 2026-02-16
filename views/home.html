@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to AddWeb</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            position: relative;
+        }
+
+        .top-right-message {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .welcome-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            max-width: 600px;
+            padding: 2rem;
+        }
+
+        .logo-container img {
+            max-width: 200px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        .satisfaction-message {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-style: italic;
+            color: #f8f8f8;
+        }
+
+        a.button {
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            background: #ff6a00;
+            color: white;
+            border-radius: 25px;
+            transition: background 0.3s ease;
+            font-weight: bold;
+        }
+
+        a.button:hover {
+            background: #ff8c42;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-right-message">You have successfully logged in</div>
+
+    <div class="welcome-container">
+        <div class="logo-container">
+            <img src="https://www.addwebsolution.com/app/uploads/2024/09/addweb-logo-white.svg" alt="AddWeb Logo">
+        </div>
+
+        <h1>Welcome to AddWeb Solution</h1>
+
+        <div class="satisfaction-message">
+            💬 👱🏿‍♂️👱🏿‍♂️👱🏿‍♂️👱🏿‍♂️
+            <h3>1. What is the first step to get started with AddWeb Solution?</h3>
+            <p>The first step is to get in touch with us by scheduling a consultation. We’ll discuss your project
+                requirements, goals, and expectations to create a tailored plan that suits your needs.</p>
+            <h3>2. Can you handle both B2B and B2C projects? </h3>
+            <p>Yes, we have extensive experience working with both B2B and B2C clients, providing tailored solutions to
+                meet unique business goals, whether it’s driving sales or improving customer engagement.</p>
+
+            <h3>3. How do you ensure that my website or app is user-friendly?</h3>
+            <p>Our team focuses on UX/UI best practices, conducting usability tests, and gathering feedback to ensure a
+                seamless, intuitive, and engaging experience for your users.</p>
+        </div>
+
+
+        <a href="/logout" class="button">Logout</a>
+    </div>
+
+</body>
+
+</html>
