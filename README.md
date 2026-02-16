@@ -1,4 +1,4 @@
-# 🚀 Node.js Application – CI/CD with GitLab CI/CD on AWS EC2
+# 🚀 Node.js Application Deployment using GitLab CI/CD on AWS EC2
 
 This project is a Node.js login application that is automatically deployed to an AWS EC2 instance using GitLab CI/CD.
 The application runs using PM2 and is accessible through Nginx as a reverse proxy.
