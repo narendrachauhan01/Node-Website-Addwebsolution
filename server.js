@@ -6,6 +6,10 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
+// ✅ Metrics variables
+let totalRequests = 0;
+const startTime = Date.now();
+
 // Middleware service
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(session({
@@ -14,6 +18,12 @@ app.use(session({
     saveUninitialized: true
 }));
 app.use(express.static('public')); // Serve static CSS
+
+// ✅ Count every request
+app.use((req, res, next) => {
+    totalRequests++;
+    next();
+});
 
 // Dummy user
 const USER = { username: 'addweb', password: 'addweb123' };
@@ -50,9 +60,24 @@ app.get('/logout', (req, res) => {
     });
 });
 
+// ✅ Prometheus-style Metrics Endpoint
+app.get('/metrics', (req, res) => {
+    const uptimeSeconds = Math.floor((Date.now() - startTime) / 1000);
+
+    const metrics = `
+# HELP node_app_total_requests Total HTTP requests
+# TYPE node_app_total_requests counter
+node_app_total_requests ${totalRequests}
+
+# HELP node_app_uptime_seconds Uptime in seconds
+# TYPE node_app_uptime_seconds gauge
+node_app_uptime_seconds ${uptimeSeconds}
+`;
+
+    res.set('Content-Type', 'text/plain');
+    res.send(metrics);
+});
+
 app.listen(PORT, () => {
     console.log(`Server is running at http://localhost:${PORT}`);
 });
-
-
-
